@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WashPRO — Download Android APK | Offline Car Wash Management</title>
+  <meta name="description" content="Download WashPRO APK for Android directly from GitHub. Offline-first car wash business management with PKR billing, PDF invoices for WhatsApp, cashbook, credit ledger, staff attendance, and verified local backups." />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #14243A;
+      --navy-deep: #0D192B;
+      --blue: #2563EB;
+      --blue-hover: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --bg: #F4F6F9;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --hairline: #EDF2F7;
+      --success: #15803D;
+      --success-soft: #ECFDF5;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px rgba(20, 36, 58, 0.08);
+      --shadow-phone: 0 28px 60px rgba(13, 25, 43, 0.22), 0 6px 18px rgba(13, 25, 43, 0.10);
+      --max-w: 1140px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .brand-name span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+      padding: 13px 22px;
+      font-size: 15px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.34);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      padding: 13px 20px;
+      font-size: 15px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: #CBD5E1;
+    }
+
+    .btn-light {
+      background: #FFFFFF;
+      color: var(--navy);
+      padding: 14px 24px;
+      font-size: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-light:hover {
+      background: #F1F5F9;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 72px;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .app-identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .app-identity img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(20, 36, 58, 0.16);
+    }
+
+    .app-identity-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .app-identity-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .app-identity-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 4.4vw, 52px);
+      line-height: 1.08;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: var(--navy);
+    }
+
+    .hero-copy {
+      font-size: 17px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .download-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .download-facts span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fact-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    /* Hero Phone Showcase */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 296px;
+      padding: 10px;
+      border-radius: 38px;
+      background: #111827;
+      box-shadow: var(--shadow-phone);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 11px;
+      border-radius: 999px;
+      background: #0B101A;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .phone-screen {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #F4F6F9;
+      aspect-ratio: 390 / 844;
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: opacity 0.2s ease;
+    }
+
+    .screen-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      max-width: 480px;
+    }
+
+    .screen-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .screen-pill:hover {
+      color: var(--text);
+      border-color: #CBD5E1;
+    }
+
+    .screen-pill.is-active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .sample-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Sections */
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-surface {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+
+    /* Real Screenshots Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      text-align: left;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #CBD5E1;
+    }
+
+    .shot-thumb {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      aspect-ratio: 390 / 844;
+    }
+
+    .shot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .shot-meta h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .shot-meta p {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .feature-item h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .feature-item p {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* Install Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .step-card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Specs Table */
+    .specs-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .specs-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 14.5px;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-val {
+      color: var(--text);
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Final CTA Band */
+    .cta-band {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 48px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      box-shadow: 0 20px 50px rgba(13, 25, 43, 0.16);
+    }
+
+    .cta-band h2 {
+      color: #FFFFFF;
+      font-size: clamp(24px, 3vw, 34px);
+      margin-bottom: 10px;
+    }
+
+    .cta-band p {
+      color: #CBD5E1;
+      font-size: 16px;
+      max-width: 540px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cta-meta {
+      font-size: 13px;
+      color: #94A3B8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Developer Card */
+    .dev-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 36px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dev-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .dev-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dev-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .dev-role {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .dev-bio {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .dev-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .dev-link-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.14s ease;
+    }
+
+    .dev-link-item:hover {
+      background: var(--surface);
+      border-color: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .dev-link-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dev-link-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dev-link-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .dev-link-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(13, 25, 43, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-img-wrap {
+      width: min(340px, 84vw);
+      max-height: 78vh;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0F172A;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 78vh;
+      object-fit: contain;
+    }
+
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #FFFFFF;
+    }
+
+    .lightbox-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lightbox-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .lightbox-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 36px 0 56px;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .specs-wrap,
+      .dev-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .dev-card {
+        padding: 26px 22px;
+      }
+      .cta-band {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 34px 26px;
+      }
+      .cta-actions {
+        align-items: flex-start;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+      .section {
+        padding: 56px 0;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .features-grid,
+      .steps-grid,
+      .dev-links {
+        grid-template-columns: 1fr;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .phone-frame {
+        width: 268px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="WashPRO home">
+        <img src="./assets/icon.png" alt="WashPRO app icon" class="brand-icon" />
+        <span class="brand-name">Wash<span>PRO</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#screenshots">Screenshots</a>
+        <a href="#features">Features</a>
+        <a href="#install">How to Install</a>
+        <a href="#specs">App Info</a>
+        <a href="#developer">Developer</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm apk-download-link" href="./WashPRO.apk" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download APK
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="app-identity">
+            <img src="./assets/icon.png" alt="WashPRO Android Icon" />
+            <div class="app-identity-meta">
+              <span class="app-identity-title">WashPRO for Android</span>
+              <span class="app-identity-sub" id="hero-version-line">Version 1.0.0 · Direct APK via GitHub</span>
+            </div>
+          </div>
+
+          <h1>Run your car wash completely offline.</h1>
+
+          <p class="hero-copy">
+            Record daily washes, issue offline PDF invoices for WhatsApp, track Cash Drawer and customer credit in PKR, manage staff attendance and salaries, and export verified backups—all on your Android phone with no internet required.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary apk-download-link" href="./WashPRO.apk" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span class="apk-download-label">Download Android APK</span>
+            </a>
+            <a class="btn btn-secondary" href="#install">How to Install</a>
+          </div>
+
+          <div class="download-facts">
+            <span><i class="fact-dot" aria-hidden="true"></i> 100% Offline SQLite</span>
+            <span><i class="fact-dot" aria-hidden="true"></i> Android 8.0+ APK</span>
+            <span><i class="fact-dot" aria-hidden="true"></i> PKR Currency Built-In</span>
+          </div>
+        </div>
+
+        <!-- Interactive Real App Preview -->
+        <div class="hero-visual">
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <img
+                id="hero-phone-img"
+                src="./assets/screenshots/dashboard.png"
+                alt="WashPRO Android app Dashboard showing Revenue Earned, Cash Received, Expenses, Estimated Profit, and Recent Washes"
+              />
+            </div>
+          </div>
+
+          <div class="screen-switcher" role="tablist" aria-label="Preview WashPRO screens">
+            <button type="button" class="screen-pill is-active" role="tab" aria-selected="true" data-src="./assets/screenshots/dashboard.png" data-alt="WashPRO Dashboard screen showing today's revenue, cash received, expenses, and recent washes">Dashboard</button>
+            <button type="button" class="screen-pill" role="tab" aria-selected="false" data-src="./assets/screenshots/washes.png" data-alt="WashPRO Wash Register showing vehicle wash records with paid, partial, and unpaid status">Washes</button>
+            <button type="button" class="screen-pill" role="tab" aria-selected="false" data-src="./assets/screenshots/finance.png" data-alt="WashPRO Finance screen showing Cash Drawer, Bank Account, Customer Credit, and Profit and Loss statement">Finance</button>
+            <button type="button" class="screen-pill" role="tab" aria-selected="false" data-src="./assets/screenshots/employees.png" data-alt="WashPRO Employees and Attendance screen showing staff roster and daily attendance controls">Employees</button>
+            <button type="button" class="screen-pill" role="tab" aria-selected="false" data-src="./assets/screenshots/more.png" data-alt="WashPRO Workspace menu listing customers, services, invoices, credit ledger, inventory, and reports">Workspace</button>
+          </div>
+          <p class="sample-note">Real screenshots captured from WashPRO with sample PKR business data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real App Screenshots Gallery -->
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2>Inside WashPRO</h2>
+          <p>Every screen below is captured directly from the live app. Tap any screenshot to inspect it full size.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="shot-card" data-shot-index="0">
+            <div class="shot-thumb">
+              <img src="./assets/screenshots/dashboard.png" alt="WashPRO Dashboard screen" loading="lazy" />
+            </div>
+            <div class="shot-meta">
+              <h3>Dashboard</h3>
+              <p>Revenue earned, cash received, expenses, estimated profit, and recent washes at a glance.</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-shot-index="1">
+            <div class="shot-thumb">
+              <img src="./assets/screenshots/washes.png" alt="WashPRO Wash Register screen" loading="lazy" />
+            </div>
+            <div class="shot-meta">
+              <h3>Wash Register</h3>
+              <p>Filter washes by vehicle registration or payment status, or log a quick Daily Summary.</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-shot-index="2">
+            <div class="shot-thumb">
+              <img src="./assets/screenshots/finance.png" alt="WashPRO Finance and Profit & Loss screen" loading="lazy" />
+            </div>
+            <div class="shot-meta">
+              <h3>Finance &amp; P&amp;L</h3>
+              <p>Live Cash Drawer, Bank Account, unpaid customer credit, and earned-basis Profit &amp; Loss.</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-shot-index="3">
+            <div class="shot-thumb">
+              <img src="./assets/screenshots/employees.png" alt="WashPRO Employees and Attendance screen" loading="lazy" />
+            </div>
+            <div class="shot-meta">
+              <h3>Staff &amp; Attendance</h3>
+              <p>One-tap Present, Half Day, Leave, or Absent tracking alongside monthly payroll.</p>
+            </div>
+          </button>
+
+          <button type="button" class="shot-card" data-shot-index="4">
+            <div class="shot-thumb">
+              <img src="./assets/screenshots/more.png" alt="WashPRO Workspace Modules screen" loading="lazy" />
+            </div>
+            <div class="shot-meta">
+              <h3>All Modules</h3>
+              <p>Customers, services, PDF invoices, credit ledger, inventory supplies, and local backups.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="section section-surface" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for daily car wash operations</h2>
+          <p>Designed for single-owner car washes in Pakistan. No cloud lock-in, no monthly fees, and accurate accounting from day one.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            </div>
+            <h3>Wash Register &amp; Multi-Vehicle Customers</h3>
+            <p>Log multi-service washes with discounts and partial payments, search customers by phone or plate number, or enter a Daily Summary with overlap protection.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3>Offline PDF Invoices &amp; WhatsApp Share</h3>
+            <p>Generate immutable PDF receipts offline on your device and send them directly through Android's native share sheet to WhatsApp whenever you are online.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+            </div>
+            <h3>Cashbook, Credit Ledger &amp; True P&amp;L</h3>
+            <p>Separates Revenue Earned from Cash Received across Cash, Bank Transfer, JazzCash, and EasyPaisa, with FIFO customer credit settlement and zero double-counting.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Staff Attendance, Advances &amp; Payroll</h3>
+            <p>Mark daily attendance in seconds, record cash salary advances, and generate monthly payroll that automatically deducts advances without inflating expenses.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </div>
+            <h3>Inventory &amp; Weighted-Average Costing</h3>
+            <p>Track shampoos, wax, and detailing supplies with supplier purchases, low-stock alerts, and accurate consumption COGS stored in integer milli-units.</p>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>SHA-256 Verified Backups &amp; PIN Lock</h3>
+            <p>Export all business tables into a checksum-verified backup file to save on Google Drive or a PC, with atomic restore and an optional local PIN lock.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Install APK -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2>How to install the APK on Android</h2>
+          <p>WashPRO is distributed directly as an Android APK hosted on GitHub. Installation takes under a minute.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Download the APK</h3>
+            <p>Tap <strong>Download Android APK</strong> above to fetch the latest <code>WashPRO.apk</code> release directly from GitHub to your phone.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Allow installation once</h3>
+            <p>Open the downloaded APK from your notification bar or Files app. If Android asks for permission, tap <strong>Settings</strong> and turn on <strong>Allow from this source</strong>.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Install and start offline</h3>
+            <p>Tap <strong>Install</strong>, open WashPRO, and set your car wash name in Settings. All records are stored locally on your device—no sign-up or internet needed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Specs -->
+    <section class="section section-surface" id="specs">
+      <div class="container specs-wrap">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2>Release details</h2>
+          <p>Everything stored inside WashPRO stays on your Android device in a local SQLite database. Keep regular off-device backups using <strong>More &rarr; Backup &amp; Restore</strong>.</p>
+        </div>
+
+        <div class="specs-list" role="list">
+          <div class="spec-row" role="listitem">
+            <span class="spec-label">Application Name</span>
+            <span class="spec-val">WashPRO</span>
+          </div>
+          <div class="spec-row" role="listitem">
+            <span class="spec-label">Android Package</span>
+            <span class="spec-val">com.washpro.app</span>
+          </div>
+          <div class="spec-row" role="listitem">
+            <span class="spec-label">Version</span>
+            <span class="spec-val" id="spec-version">1.0.0 (Build 1)</span>
+          </div>
+          <div class="spec-row" role="listitem">
+            <span class="spec-label">Distribution</span>
+            <span class="spec-val" id="spec-source">Direct APK via GitHub</span>
+          </div>
+          <div class="spec-row" role="listitem">
+            <span class="spec-label">Offline Storage</span>
+            <span class="spec-val">Local SQLite (41 tables, WAL)</span>
+          </div>
+          <div class="spec-row" role="listitem">
+            <span class="spec-label">Default Currency &amp; Timezone</span>
+            <span class="spec-val">PKR (Rs.) · Asia/Karachi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Details -->
+    <section class="section" id="developer">
+      <div class="container">
+        <div class="dev-card">
+          <div>
+            <div class="dev-identity">
+              <div class="dev-avatar" aria-hidden="true">SZ</div>
+              <div>
+                <h2 class="dev-name">Shahid Zahoor Khan</h2>
+                <p class="dev-role">Developer &amp; Creator of WashPRO</p>
+              </div>
+            </div>
+            <p class="dev-bio">
+              Need help installing WashPRO, setting up your car wash services, or requesting a custom feature? Reach out directly via phone, WhatsApp, email, or Instagram.
+            </p>
+          </div>
+
+          <div class="dev-links">
+            <a class="dev-link-item" href="tel:+923008307918">
+              <span class="dev-link-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span class="dev-link-text">
+                <span class="dev-link-label">Phone</span>
+                <span class="dev-link-val">03008307918</span>
+              </span>
+            </a>
+
+            <a class="dev-link-item" href="https://wa.me/923008307918" target="_blank" rel="noopener noreferrer">
+              <span class="dev-link-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </span>
+              <span class="dev-link-text">
+                <span class="dev-link-label">WhatsApp</span>
+                <span class="dev-link-val">+92 300 8307918</span>
+              </span>
+            </a>
+
+            <a class="dev-link-item" href="mailto:shahikhan2022@gmail.com">
+              <span class="dev-link-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <span class="dev-link-text">
+                <span class="dev-link-label">Email</span>
+                <span class="dev-link-val">shahikhan2022@gmail.com</span>
+              </span>
+            </a>
+
+            <a class="dev-link-item" href="https://instagram.com/shahi.khan.io1" target="_blank" rel="noopener noreferrer">
+              <span class="dev-link-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              </span>
+              <span class="dev-link-text">
+                <span class="dev-link-label">Instagram</span>
+                <span class="dev-link-val">@shahi.khan.io1</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Download CTA -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready to install WashPRO?</h2>
+            <p>Download the latest Android APK directly from GitHub and manage your car wash offline in PKR.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-light apk-download-link" href="./WashPRO.apk" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span class="apk-download-label">Download Android APK</span>
+            </a>
+            <span class="cta-meta" id="cta-meta-line">WashPRO v1.0.0 · Android APK · 100% Offline</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="./assets/icon.png" alt="" class="brand-icon" style="width: 26px; height: 26px; border-radius: 7px;" />
+        <span class="brand-name" style="font-size: 16px;">Wash<span>PRO</span></span>
+      </div>
+      <span>Built by Shahid Zahoor Khan · Offline-First Car Wash Management for Android</span>
+    </div>
+  </footer>
+
+  <!-- Full-size Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-panel">
+      <div class="lightbox-bar">
+        <span class="lightbox-title" id="lightbox-title">Dashboard</span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lb-prev" aria-label="Previous screenshot">Prev</button>
+          <button type="button" class="lightbox-btn" id="lb-next" aria-label="Next screenshot">Next</button>
+          <button type="button" class="lightbox-btn" id="lb-close" aria-label="Close preview">Close</button>
+        </div>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="./assets/screenshots/dashboard.png" alt="WashPRO full-size screenshot" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GITHUB APK AUTO-FETCH CONFIGURATION
+    // 1. If hosted on GitHub Pages (https://<user>.github.io/<repo>/), the page
+    //    auto-detects your GitHub repo and fetches the latest .apk asset from
+    //    GitHub Releases automatically.
+    // 2. If no GitHub Release APK exists yet, it falls back to LOCAL_APK_PATH
+    //    (e.g. "./WashPRO.apk" committed in the repository).
+    // =========================================================================
+    const DEFAULT_GITHUB_REPO = "shahikhanio1/WashPRO";
+    const LOCAL_APK_PATH = "./WashPRO.apk";
+
+    function detectGitHubRepo() {
+      const host = window.location.hostname;
+      if (host.endsWith(".github.io")) {
+        const owner = host.replace(".github.io", "");
+        const firstSegment = window.location.pathname.split("/").filter(Boolean)[0];
+        if (owner && firstSegment) return `${owner}/${firstSegment}`;
+      }
+      return DEFAULT_GITHUB_REPO;
+    }
+
+    function applyDownloadUrl(url, versionText, sizeLabel) {
+      document.querySelectorAll(".apk-download-link").forEach((link) => {
+        link.setAttribute("href", url);
+      });
+      if (versionText) {
+        const heroMeta = document.getElementById("hero-version-line");
+        const specVersion = document.getElementById("spec-version");
+        const ctaMeta = document.getElementById("cta-meta-line");
+        if (heroMeta) heroMeta.textContent = `${versionText}${sizeLabel ? ` · ${sizeLabel}` : ""} · Direct APK via GitHub`;
+        if (specVersion) specVersion.textContent = versionText;
+        if (ctaMeta) ctaMeta.textContent = `WashPRO ${versionText}${sizeLabel ? ` · ${sizeLabel}` : ""} · Android APK · 100% Offline`;
+      }
+    }
+
+    async function resolveLatestGitHubApk() {
+      const repo = detectGitHubRepo();
+      applyDownloadUrl(LOCAL_APK_PATH, null, null);
+      if (!repo) return;
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+          headers: { Accept: "application/vnd.github+json" },
+        });
+        if (!res.ok) return;
+        const release = await res.json();
+        const apkAsset = (release.assets || []).find((a) =>
+          typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk")
+        );
+        if (apkAsset && apkAsset.browser_download_url) {
+          const sizeMb = apkAsset.size ? `${(apkAsset.size / (1024 * 1024)).toFixed(1)} MB` : "";
+          const tag = release.tag_name || "v1.0.0";
+          applyDownloadUrl(apkAsset.browser_download_url, tag, sizeMb);
+          const specSource = document.getElementById("spec-source");
+          if (specSource) specSource.textContent = `GitHub Releases (${repo})`;
+        }
+      } catch {
+        // Offline or no GitHub Release yet — keeps LOCAL_APK_PATH fallback
+      }
+    }
+
+    resolveLatestGitHubApk();
+
+    // Hero interactive screen switcher
+    const heroImg = document.getElementById("hero-phone-img");
+    const switcherPills = Array.from(document.querySelectorAll(".screen-pill"));
+
+    switcherPills.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switcherPills.forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+        heroImg.src = btn.dataset.src;
+        heroImg.alt = btn.dataset.alt;
+      });
+    });
+
+    // Full-size screenshot lightbox
+    const SHOTS = [
+      { title: "Dashboard", src: "./assets/screenshots/dashboard.png", alt: "WashPRO Dashboard screen" },
+      { title: "Wash Register", src: "./assets/screenshots/washes.png", alt: "WashPRO Wash Register screen" },
+      { title: "Finance & Profit & Loss", src: "./assets/screenshots/finance.png", alt: "WashPRO Finance screen" },
+      { title: "Employees & Attendance", src: "./assets/screenshots/employees.png", alt: "WashPRO Employees screen" },
+      { title: "Workspace Modules", src: "./assets/screenshots/more.png", alt: "WashPRO Workspace menu screen" },
+    ];
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbTitle = document.getElementById("lightbox-title");
+    const lbClose = document.getElementById("lb-close");
+    let currentIdx = 0;
+    let lastTrigger = null;
+
+    function showShot(idx) {
+      currentIdx = (idx + SHOTS.length) % SHOTS.length;
+      const item = SHOTS[currentIdx];
+      lbImg.src = item.src;
+      lbImg.alt = item.alt;
+      lbTitle.textContent = `${item.title} (${currentIdx + 1} / ${SHOTS.length})`;
+    }
+
+    function openLightbox(idx, triggerEl) {
+      lastTrigger = triggerEl || null;
+      showShot(idx);
+      lightbox.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      lbClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      document.body.style.overflow = "";
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    document.querySelectorAll(".shot-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        openLightbox(Number(card.dataset.shotIndex || 0), card);
+      });
+    });
+
+    document.getElementById("lb-prev").addEventListener("click", () => showShot(currentIdx - 1));
+    document.getElementById("lb-next").addEventListener("click", () => showShot(currentIdx + 1));
+    lbClose.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") showShot(currentIdx - 1);
+      else if (e.key === "ArrowRight") showShot(currentIdx + 1);
+    });
+  </script>
+</body>
+</html>

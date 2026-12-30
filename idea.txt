@@ -1,0 +1,1984 @@
+# MASTER DEVELOPMENT PROMPT
+## Project: WashPRO — Professional Car Wash Business Management Application
+
+You are a senior software architect, senior React Native developer, database engineer, UI/UX designer, and QA engineer.
+
+Your task is to design, develop, test, and deliver a complete, production-ready Android mobile application called **WashPRO**.
+
+Do not build a simple demonstration, static UI, prototype, or partially functional application. Build a fully working business management system with persistent local database storage, accurate financial calculations, professional UI, reliable business workflows, PDF invoice generation, and backup/restore functionality.
+
+You must take responsibility for the complete development lifecycle, including architecture, implementation, database design, testing, error handling, and documentation.
+
+---
+
+# 1. PROJECT OVERVIEW
+
+## 1.1 Application name
+
+WashPRO
+
+## 1.2 Application purpose
+
+WashPRO is an internal business management application for a car wash business.
+
+Its purpose is to help the business owner manage and monitor daily car wash operations, customers, vehicles, invoices, payments, expenses, employees, salaries, inventory, customer credit, and business profitability.
+
+The application must provide a centralized place to record and review all business activities.
+
+## 1.3 Target platform
+
+- Primary platform: Android.
+- Development framework: React Native with Expo.
+- Programming language: TypeScript.
+- Application navigation: Expo Router.
+- Database: SQLite using expo-sqlite.
+- Architecture: Fully offline, local-first mobile application.
+- Default currency: PKR.
+- Default timezone: Asia/Karachi.
+- Interface language: English.
+
+## 1.4 Operating model
+
+This is a single-owner application.
+
+There is only one application user: the business owner.
+
+Do not implement:
+- Customer login.
+- Employee login.
+- Multi-user authentication.
+- Role-based access control.
+- Customer-facing mobile application.
+- Online appointment booking.
+- Online payment gateways.
+- Multi-branch management.
+- Cloud synchronization.
+- Remote backend APIs.
+
+All business data must be stored locally on the Android device.
+
+The owner should be able to use all core application features without an internet connection.
+
+Internet may be required for optional external actions such as sharing an invoice through WhatsApp.
+
+---
+
+# 2. TECHNOLOGY STACK
+
+Use the following technologies.
+
+## Frontend
+
+- React Native.
+- Expo.
+- TypeScript.
+- Expo Router.
+- React Native Reanimated where necessary.
+- React Native Gesture Handler.
+- Lucide React Native icons.
+- React Native SVG.
+- Zustand for lightweight application state.
+- React Hook Form for forms.
+- Zod for form validation.
+
+## Database
+
+- SQLite.
+- expo-sqlite.
+- Repository pattern.
+- Database migrations.
+- Foreign-key constraints.
+- Database transactions.
+
+## PDF and file management
+
+- expo-print for PDF generation.
+- expo-sharing for native Android sharing.
+- expo-file-system for local file management.
+- expo-document-picker for selecting backup files.
+- expo-sharing for exporting backups.
+
+## Charts and reporting
+
+Use a compatible React Native charting solution, such as react-native-gifted-charts, where appropriate.
+
+## Development tools
+
+- Node.js LTS.
+- npm.
+- Expo CLI.
+- EAS Build.
+- ESLint.
+- Prettier.
+- Jest.
+- React Native Testing Library.
+
+Use current stable, mutually compatible package versions. Do not install deprecated or incompatible dependencies.
+
+---
+
+# 3. APPLICATION DESIGN AND USER EXPERIENCE
+
+The application must look and behave like a professional commercial business management application.
+
+Avoid a basic template appearance.
+
+## 3.1 Design philosophy
+
+The design should be:
+
+- Modern.
+- Clean.
+- Professional.
+- Minimal.
+- Easy to understand.
+- Fast to navigate.
+- Suitable for everyday business use.
+- Optimized for Android phones.
+
+The owner should be able to perform common tasks with minimal navigation and minimal typing.
+
+## 3.2 Color palette
+
+Use this professional palette:
+
+Primary navy: #14243A
+
+Primary blue: #2563EB
+
+Background: #F4F6F9
+
+Card background: #FFFFFF
+
+Success: #16A34A
+
+Warning: #F59E0B
+
+Danger: #DC2626
+
+Primary text: #172033
+
+Secondary text: #64748B
+
+Borders: #E2E8F0
+
+Implement both light and dark themes.
+
+Store the selected theme locally and restore it when the application restarts.
+
+## 3.3 Navigation
+
+Use bottom-tab navigation with the following primary sections:
+
+1. Dashboard
+2. Washes
+3. Finance
+4. Employees
+5. More
+
+The More section should provide access to:
+
+- Customers.
+- Vehicles.
+- Invoices.
+- Inventory.
+- Credit Management.
+- Services.
+- Suppliers.
+- Reports.
+- Settings.
+- Backup and Restore.
+
+Use consistent icons, screen titles, navigation transitions, and spacing.
+
+## 3.4 UI requirements
+
+Every screen must include:
+
+- Proper loading states.
+- Empty states.
+- Error states.
+- Form validation.
+- Confirmation dialogs for destructive operations.
+- Success feedback.
+- Keyboard-aware layouts.
+- Appropriate date and currency formatting.
+- Search and filtering where applicable.
+
+Avoid:
+- Overcrowded screens.
+- Excessive animations.
+- Tiny buttons.
+- Inconsistent spacing.
+- Unnecessary gradients.
+- Hardcoded sample data in production.
+- Placeholder buttons.
+- Buttons that do not perform actual actions.
+
+---
+
+# 4. DASHBOARD
+
+Create a professional business dashboard that provides a quick overview of business performance.
+
+## 4.1 Dashboard metrics
+
+Display:
+
+- Today's total washes.
+- Today's revenue earned.
+- Today's payments received.
+- Today's expenses.
+- Today's net cash movement.
+- Today's estimated profit.
+- Outstanding customer credit.
+- Total customers.
+- Total active employees.
+- Low-stock inventory items.
+
+Clearly distinguish revenue from cash actually received.
+
+An unpaid wash contributes to earned revenue but must not be presented as received cash.
+
+## 4.2 Dashboard charts
+
+Include:
+
+- Daily revenue chart.
+- Weekly revenue chart.
+- Monthly revenue chart.
+- Expense versus revenue comparison.
+- Wash activity chart.
+- Payment collection chart.
+
+## 4.3 Dashboard quick actions
+
+Provide quick-action buttons:
+
+- New Wash.
+- Add Customer.
+- Add Expense.
+- Receive Payment.
+- Add Employee.
+- Record Inventory Purchase.
+- Create Daily Summary.
+
+## 4.4 Date filtering
+
+Allow the owner to select:
+
+- Today.
+- Yesterday.
+- This Week.
+- This Month.
+- This Year.
+- Custom Date Range.
+
+All dashboard values must be calculated from actual database records.
+
+Do not hardcode dashboard numbers.
+
+---
+
+# 5. WASH MANAGEMENT
+
+This is one of the application's most important modules.
+
+## 5.1 Service management
+
+Allow the owner to create, edit, activate, deactivate, and view wash services.
+
+Service fields:
+
+- Service ID.
+- Service name.
+- Description.
+- Service category.
+- Default price.
+- Applicable vehicle types.
+- Active/inactive status.
+- Created date.
+- Updated date.
+
+Example services:
+
+- Exterior Wash.
+- Interior Cleaning.
+- Full Car Wash.
+- Bike Wash.
+- Engine Cleaning.
+- Interior Detailing.
+- Polish.
+- Vacuum.
+- Other Services.
+
+Prices must be configurable.
+
+Do not hardcode service prices in the application.
+
+## 5.2 Vehicle types
+
+Support:
+
+- Motorcycle.
+- Rickshaw.
+- Small Car.
+- Sedan.
+- SUV.
+- Jeep.
+- Pickup.
+- Van.
+- Other.
+
+Allow the owner to manage vehicle types where appropriate.
+
+## 5.3 New wash recording
+
+Create a complete new wash form.
+
+Fields:
+
+- Wash date.
+- Wash time.
+- Customer.
+- Vehicle.
+- Vehicle type.
+- Registration number.
+- Selected services.
+- Quantity for each service.
+- Service price.
+- Subtotal.
+- Discount.
+- Grand total.
+- Amount received.
+- Remaining amount.
+- Payment method.
+- Payment status.
+- Additional notes.
+
+The owner must be able to select an existing customer or quickly create a new customer.
+
+The owner must also be able to select an existing vehicle or create a new vehicle.
+
+Allow multiple services in a single wash transaction.
+
+## 5.4 Automatic calculations
+
+Calculate:
+
+Subtotal = Sum of service line totals.
+
+Grand Total = Subtotal - Discount.
+
+Outstanding Balance = Grand Total - Payments Allocated.
+
+Do not allow negative totals or payments exceeding the amount due without an explicitly supported advance-payment workflow.
+
+Payment status:
+
+- Paid.
+- Partially Paid.
+- Unpaid.
+- Cancelled.
+
+## 5.5 Wash history
+
+Display all recorded wash transactions.
+
+Provide filters for:
+
+- Date.
+- Customer.
+- Vehicle registration.
+- Vehicle type.
+- Service.
+- Payment status.
+
+Allow the owner to:
+
+- View wash details.
+- Edit permitted operational information.
+- View payment history.
+- View linked invoice.
+- Cancel a wash using a controlled reversal process.
+
+Financially significant changes must not silently overwrite existing transaction history.
+
+---
+
+# 6. DAILY WASH SUMMARY
+
+Some business activity may be recorded as a daily aggregate instead of individual wash transactions.
+
+Implement a separate Daily Summary module.
+
+## 6.1 Summary fields
+
+- Summary date.
+- Vehicle type.
+- Number of vehicles.
+- Service/category breakdown where available.
+- Total revenue earned.
+- Total cash received.
+- Total bank or other payments received.
+- Outstanding amount.
+- Notes.
+
+## 6.2 Important accounting rule
+
+Individual wash transactions and daily aggregate summaries must be treated as separate recording sources.
+
+Never count the same activity twice.
+
+If individual wash records already exist for a date, show the owner a warning before entering an aggregate summary for that date.
+
+The system must clearly show which amounts are:
+
+- Individually recorded.
+- Aggregate recorded.
+- Combined reporting totals.
+
+Do not automatically add an aggregate amount to individual wash revenue if the owner has already included those washes in the individual records.
+
+Provide a clear source classification and overlap-prevention mechanism.
+
+---
+
+# 7. CUSTOMER MANAGEMENT
+
+Create a complete internal customer management system.
+
+Customers do not need accounts or application access.
+
+## 7.1 Customer profile
+
+Fields:
+
+- Customer ID.
+- Customer number.
+- Full name.
+- Primary phone number.
+- WhatsApp number.
+- Alternate phone number.
+- Address.
+- Notes.
+- Customer status.
+- Created date.
+- Updated date.
+
+Support walk-in customers.
+
+Do not require a customer profile for every transaction if the owner wants to record an anonymous walk-in wash. However, provide a reusable walk-in customer option.
+
+## 7.2 Vehicle management
+
+A customer may own multiple vehicles.
+
+Vehicle fields:
+
+- Vehicle ID.
+- Customer ID.
+- Registration number.
+- Vehicle type.
+- Make.
+- Model.
+- Color.
+- Notes.
+- Created date.
+- Updated date.
+
+Support customers with multiple vehicles.
+
+Allow the owner to add vehicles from both the customer profile and the new wash form.
+
+## 7.3 Customer search
+
+Support searching by:
+
+- Customer name.
+- Phone number.
+- WhatsApp number.
+- Vehicle registration number.
+
+## 7.4 Customer profile details
+
+Display:
+
+- Customer information.
+- Registered vehicles.
+- Wash history.
+- Total number of washes.
+- Total business earned from customer.
+- Total payments received.
+- Outstanding credit.
+- Payment history.
+- Recent invoices.
+
+## 7.5 Regular customers
+
+Provide a regular customer indicator based on wash activity.
+
+Do not classify customers randomly. Use a clearly defined, configurable activity threshold.
+
+---
+
+# 8. BILLING AND INVOICE MANAGEMENT
+
+Build a complete invoice management system.
+
+Every invoice must be associated with a wash transaction.
+
+## 8.1 Invoice generation
+
+Generate invoice numbers automatically.
+
+Example format:
+
+WPRO-2026-0001
+
+Use a transaction-safe sequence so invoice numbers cannot accidentally duplicate.
+
+## 8.2 Invoice information
+
+Each invoice should include:
+
+- Business name.
+- Business logo.
+- Business contact number.
+- Business address.
+- Invoice number.
+- Invoice date.
+- Customer name.
+- Customer phone number.
+- Vehicle registration.
+- Vehicle type.
+- Service details.
+- Service quantities.
+- Unit prices.
+- Subtotal.
+- Discount.
+- Grand total.
+- Amount paid.
+- Remaining balance.
+- Payment status.
+- Payment method.
+- Footer message.
+
+The owner must be able to configure business details and logo from Settings.
+
+## 8.3 PDF generation
+
+Generate professional PDF invoices.
+
+Requirements:
+
+- Clean printable layout.
+- Consistent typography.
+- Proper currency formatting.
+- Business branding.
+- Clear totals.
+- Invoice number.
+- Payment status.
+- Correct page layout.
+
+PDF generation must work offline.
+
+Store generated invoice files in an appropriate application-managed local directory.
+
+Allow the owner to:
+
+- Preview invoice.
+- Generate invoice PDF.
+- Regenerate PDF.
+- Share PDF.
+- Print PDF.
+- View previous invoices.
+- Search invoices.
+- Filter invoices by date and payment status.
+
+## 8.4 WhatsApp sharing
+
+Implement invoice sharing using Android's native share functionality.
+
+Use:
+
+- expo-print.
+- expo-sharing.
+- expo-file-system.
+
+Workflow:
+
+1. Generate invoice PDF.
+2. Save the PDF locally.
+3. Open the Android share sheet.
+4. Allow the owner to choose WhatsApp.
+5. Allow the owner to select the recipient.
+6. Owner manually confirms sending.
+
+Important:
+
+Do not claim that the application automatically sends or delivers WhatsApp messages.
+
+Do not implement unofficial WhatsApp APIs or pretend a message was delivered.
+
+The application must work offline for PDF generation and allow the owner to share later when internet is available.
+
+## 8.5 Historical invoice integrity
+
+An invoice must preserve a snapshot of the information at the time it was issued.
+
+If a customer later changes their name, phone number, or vehicle details, previous invoices must remain unchanged.
+
+If service prices change, previously generated invoices must retain the original prices.
+
+If a wash transaction is corrected, preserve the original invoice and use an appropriate cancellation or adjustment process.
+
+Generate updated payment receipts when additional payments are received.
+
+---
+
+# 9. FINANCIAL MANAGEMENT
+
+Create a reliable financial management system.
+
+Financial calculations must be accurate and consistent across all modules.
+
+## 9.1 Income management
+
+Allow the owner to record additional business income.
+
+Fields:
+
+- Income ID.
+- Date.
+- Income category.
+- Description.
+- Amount.
+- Payment method.
+- Notes.
+
+Example:
+
+- Additional service income.
+- Product sales.
+- Other income.
+
+Do not duplicate wash revenue by recording the same wash again as miscellaneous income.
+
+## 9.2 Expense management
+
+Allow the owner to record expenses.
+
+Fields:
+
+- Expense ID.
+- Date.
+- Category.
+- Description.
+- Amount.
+- Payment method.
+- Supplier, if applicable.
+- Notes.
+
+Example expense categories:
+
+- Electricity.
+- Water.
+- Rent.
+- Maintenance.
+- Cleaning supplies consumed.
+- Equipment repairs.
+- Transportation.
+- Other expenses.
+
+## 9.3 Expense management features
+
+- Add expense.
+- Edit permitted details.
+- View expense history.
+- Filter by date.
+- Filter by category.
+- View monthly expense totals.
+- Export reports.
+
+For financial corrections, use reversal or adjustment records instead of silently deleting posted expenses.
+
+## 9.4 Payment management
+
+Support:
+
+- Cash.
+- Bank transfer.
+- Other configurable payment methods.
+
+Allow partial payments.
+
+Record every payment separately with:
+
+- Payment ID.
+- Payment date.
+- Amount.
+- Payment method.
+- Reference number, if applicable.
+- Notes.
+
+A single payment may be allocated to one or more outstanding obligations where supported.
+
+Prevent over-allocation and duplicate settlement.
+
+## 9.5 Customer credit management
+
+Allow customers to pay later.
+
+Track:
+
+- Customer.
+- Original transaction.
+- Total amount due.
+- Payments received.
+- Adjustments.
+- Remaining balance.
+- Transaction history.
+
+Formula:
+
+Outstanding Credit = Charges - Allocated Payments - Valid Credits/Adjustments.
+
+Provide:
+
+- Outstanding credit list.
+- Customer-wise balances.
+- Credit collection history.
+- Partial payment collection.
+- Customer statement.
+- Date filters.
+
+Do not count the same payment as both a wash payment and a separate credit payment.
+
+## 9.6 Cashbook
+
+Implement a cashbook that tracks actual money movement.
+
+Track:
+
+- Cash received.
+- Cash paid.
+- Bank receipts.
+- Bank payments.
+- Transfers between accounts.
+- Opening balance.
+- Closing balance.
+- Adjustments.
+
+Show the owner the expected cash balance.
+
+Allow the owner to record physical cash and identify differences between actual and expected cash.
+
+## 9.7 Profit and loss
+
+Calculate:
+
+Total Revenue Earned.
+
+Other Income.
+
+Cost of Goods Consumed.
+
+Operating Expenses.
+
+Salary Expense Earned.
+
+Net Profit.
+
+Clearly separate:
+
+- Revenue earned.
+- Payments received.
+- Expenses incurred.
+- Actual money spent.
+- Outstanding receivables.
+- Profit.
+
+Important accounting rules:
+
+1. Unpaid wash revenue is earned revenue, not received cash.
+2. Cash flow is not the same as profit.
+3. Salary earned and salary paid are different.
+4. Inventory purchases and inventory consumption are different.
+5. Salary advances must not be counted twice as salary expenses.
+6. Customer credit collections must not be counted as new revenue.
+7. Transfers between cash and bank accounts must not be treated as income or expense.
+
+---
+
+# 10. EMPLOYEE MANAGEMENT
+
+Create an employee management module.
+
+## 10.1 Employee profiles
+
+Fields:
+
+- Employee ID.
+- Full name.
+- Phone number.
+- Address.
+- Joining date.
+- Job title.
+- Salary type.
+- Salary amount.
+- Employment status.
+- Notes.
+
+Salary types:
+
+- Monthly.
+- Daily.
+
+## 10.2 Attendance management
+
+Allow attendance recording for each employee.
+
+Statuses:
+
+- Present.
+- Absent.
+- Half Day.
+- Leave.
+
+Features:
+
+- Daily attendance.
+- Monthly attendance.
+- Attendance history.
+- Employee attendance summary.
+- Attendance report.
+
+Enforce a unique attendance record for each employee on each date.
+
+## 10.3 Salary management
+
+Track:
+
+- Salary period.
+- Salary earned.
+- Salary paid.
+- Salary advances.
+- Deductions.
+- Remaining salary.
+
+Allow partial salary payments.
+
+Salary advances must be linked to the relevant employee and reconciled with salary obligations.
+
+Do not count an advance twice as both a separate expense and an additional salary expense.
+
+## 10.4 Salary history
+
+Display:
+
+- Employee.
+- Salary period.
+- Amount earned.
+- Advances.
+- Deductions.
+- Payments.
+- Remaining balance.
+
+Provide employee-wise and monthly salary reports.
+
+---
+
+# 11. INVENTORY MANAGEMENT
+
+Create an inventory system to manage car wash supplies.
+
+## 11.1 Inventory items
+
+Fields:
+
+- Item ID.
+- Item name.
+- Category.
+- Unit of measurement.
+- Current stock.
+- Minimum stock level.
+- Weighted average unit cost.
+- Supplier.
+- Notes.
+- Status.
+
+Examples:
+
+- Car shampoo.
+- Wax.
+- Polish.
+- Cleaning liquid.
+- Microfiber cloth.
+- Tire polish.
+- Interior cleaner.
+- Other materials.
+
+## 11.2 Supplier management
+
+Fields:
+
+- Supplier ID.
+- Supplier name.
+- Contact number.
+- Address.
+- Notes.
+- Status.
+
+## 11.3 Stock purchases
+
+Record:
+
+- Supplier.
+- Purchase date.
+- Product.
+- Quantity.
+- Unit price.
+- Total amount.
+- Payment status.
+- Payment method.
+- Notes.
+
+A purchase must increase stock.
+
+## 11.4 Stock consumption
+
+Allow manual stock consumption in V1.
+
+Record:
+
+- Item.
+- Quantity consumed.
+- Date.
+- Reason.
+- Notes.
+
+Consumption must reduce stock.
+
+## 11.5 Stock movement history
+
+Every stock change must create a stock movement record.
+
+Movement types:
+
+- Purchase.
+- Consumption.
+- Return.
+- Adjustment.
+
+Formula:
+
+Closing Stock = Opening Stock + Purchases + Returns - Consumption - Outgoing Adjustments.
+
+Prevent negative stock by default.
+
+## 11.6 Low-stock alerts
+
+Alert the owner when available stock reaches or falls below the minimum stock level.
+
+## 11.7 Inventory valuation
+
+Use weighted-average costing.
+
+Inventory purchase is not automatically an operating expense.
+
+Inventory consumption must contribute to cost of sales or the appropriate expense category.
+
+---
+
+# 12. REPORTING AND ANALYTICS
+
+Create a complete reporting module.
+
+## 12.1 Available reports
+
+Daily reports.
+
+Weekly reports.
+
+Monthly reports.
+
+Yearly reports.
+
+Custom date-range reports.
+
+## 12.2 Business reports
+
+Include:
+
+- Total washes.
+- Revenue earned.
+- Payments received.
+- Expenses.
+- Net profit.
+- Outstanding customer credit.
+- Customer activity.
+- Service performance.
+- Vehicle-type distribution.
+- Employee attendance.
+- Salary expenditure.
+- Inventory purchases.
+- Inventory consumption.
+- Cashbook summary.
+
+## 12.3 Report export
+
+Allow PDF export.
+
+Reports must use real database data.
+
+Ensure all calculations are consistent with dashboard and finance modules.
+
+Provide clear date ranges and report generation timestamps.
+
+---
+
+# 13. DATABASE ARCHITECTURE
+
+Use SQLite as the single source of truth.
+
+Implement a normalized, maintainable relational database.
+
+Use foreign keys and indexes.
+
+Store money as integer minor units, not floating-point values.
+
+For PKR:
+
+Rs. 1,000.50 = 100050 paisa.
+
+Format amounts for display in the UI.
+
+Never use floating-point arithmetic for stored financial amounts.
+
+## 13.1 Required database tables
+
+Create the following tables, adapting the exact columns and relationships as needed.
+
+### Application and settings
+
+1. business_settings
+2. app_settings
+3. schema_migrations
+4. audit_logs
+5. backup_history
+
+### Services
+
+6. service_categories
+7. services
+8. vehicle_types
+
+### Customers and vehicles
+
+9. customers
+10. vehicles
+
+### Wash management
+
+11. wash_records
+12. wash_record_items
+13. daily_summaries
+14. daily_summary_items
+
+### Billing
+
+15. invoices
+16. invoice_items
+17. invoice_events
+
+### Financial management
+
+18. income_categories
+19. income_records
+20. expense_categories
+21. expense_records
+22. payment_methods
+23. payments
+24. payment_allocations
+25. cash_accounts
+26. cash_movements
+
+### Employees
+
+27. employees
+28. attendance_records
+29. salary_records
+30. salary_payments
+
+### Inventory
+
+31. inventory_categories
+32. inventory_items
+33. suppliers
+34. purchases
+35. purchase_items
+36. stock_movements
+
+### Credit
+
+37. credit_accounts
+38. credit_transactions
+
+The schema must be internally consistent. You may introduce additional tables if necessary.
+
+Do not create duplicate definitions of the same table.
+
+## 13.2 Important relationships
+
+- One customer can have multiple vehicles.
+- One customer can have multiple wash records.
+- One vehicle can have multiple wash records.
+- One wash record can have multiple service items.
+- One wash record can have one or more payment allocations.
+- One wash record can have an invoice.
+- One invoice can have multiple invoice items.
+- One customer can have multiple credit transactions.
+- One employee can have multiple attendance records.
+- One employee can have multiple salary records.
+- One salary record can have multiple salary payments.
+- One supplier can have multiple purchases.
+- One purchase can have multiple purchase items.
+- One inventory item can have multiple stock movements.
+- One payment can have multiple allocations.
+- One cash account can have multiple cash movements.
+
+## 13.3 Database integrity
+
+Implement:
+
+- Foreign keys.
+- Unique constraints.
+- NOT NULL constraints.
+- CHECK constraints.
+- Appropriate indexes.
+- Transaction-safe writes.
+- Database migrations.
+- Soft deletion for appropriate business entities.
+- Audit logging for important changes.
+
+Enable:
+
+PRAGMA foreign_keys = ON;
+
+PRAGMA journal_mode = WAL;
+
+PRAGMA busy_timeout = 5000;
+
+Initialize the database before any screen attempts to query it.
+
+## 13.4 Financial integrity
+
+All operations involving financial records must be atomic.
+
+For example, saving a wash should not result in:
+
+- Wash saved but payment missing.
+- Invoice created with incorrect totals.
+- Credit balance updated without corresponding transaction.
+- Cash movement created twice.
+
+Use SQLite transactions for related writes.
+
+Use unique identifiers and idempotency safeguards to prevent duplicate processing.
+
+Do not silently overwrite financial history.
+
+Use reversals, adjustments, or cancellations for posted financial corrections.
+
+## 13.5 Payment architecture
+
+Use a single consistent payment model.
+
+Do not maintain competing ways of recording the same payment.
+
+Payments should be independent records.
+
+Payment allocations should connect a payment to the relevant outstanding obligation.
+
+Prevent:
+
+- Allocations exceeding payment amount.
+- Allocations exceeding outstanding balance.
+- Duplicate allocation.
+- Duplicate cash movement.
+
+The payment allocation model must support wash invoices, customer credit settlements, salary payments, and purchase settlement workflows as appropriate.
+
+Ensure each financial obligation has one clear source of truth.
+
+## 13.6 Invoice snapshots
+
+Store immutable invoice information.
+
+At invoice creation, preserve:
+
+- Customer name.
+- Customer phone.
+- Vehicle details.
+- Service descriptions.
+- Unit prices.
+- Quantities.
+- Discounts.
+- Totals.
+- Payment information at issue time.
+
+Use dedicated invoice item snapshots and invoice-level snapshot fields.
+
+Never regenerate an old invoice using current customer or service data without preserving its original values.
+
+## 13.7 Inventory integrity
+
+All inventory updates must create stock movement records.
+
+Never update stock quantities without corresponding movement history.
+
+Calculate weighted-average cost correctly.
+
+Perform purchase, stock, and related financial writes inside appropriate database transactions.
+
+---
+
+# 14. APPLICATION ARCHITECTURE
+
+Use a modular feature-based architecture.
+
+Suggested project structure:
+
+WashPRO/
+
+app/
+- _layout.tsx
+- index.tsx
+- (tabs)/
+  - _layout.tsx
+  - dashboard.tsx
+  - washes.tsx
+  - finance.tsx
+  - employees.tsx
+  - more.tsx
+- wash/
+- customers/
+- vehicles/
+- invoices/
+- inventory/
+- reports/
+- settings/
+- backup/
+
+src/
+- components/
+  - ui/
+  - forms/
+  - cards/
+  - charts/
+  - feedback/
+- features/
+  - dashboard/
+  - washes/
+  - services/
+  - customers/
+  - vehicles/
+  - invoices/
+  - finance/
+  - income/
+  - expenses/
+  - payments/
+  - credit/
+  - employees/
+  - inventory/
+  - reports/
+  - backup/
+- database/
+  - connection.ts
+  - schema/
+  - migrations/
+  - repositories/
+  - seeds/
+- services/
+  - wash.service.ts
+  - customer.service.ts
+  - invoice.service.ts
+  - financial.service.ts
+  - payment.service.ts
+  - inventory.service.ts
+  - salary.service.ts
+  - credit.service.ts
+  - reporting.service.ts
+  - backup.service.ts
+- store/
+- hooks/
+- schemas/
+- types/
+- constants/
+- utils/
+- theme/
+
+tests/
+- unit/
+- integration/
+- database/
+
+The architecture must separate:
+
+1. UI components.
+2. Screen/navigation logic.
+3. Business logic.
+4. Database repositories.
+5. Validation.
+6. Reporting calculations.
+7. PDF generation.
+8. File operations.
+
+Do not put all business logic inside React components.
+
+Do not execute raw SQL directly throughout the UI.
+
+Use repository classes or modules to manage database operations.
+
+Use business services to coordinate transactions and enforce business rules.
+
+---
+
+# 15. OFFLINE-FIRST REQUIREMENTS
+
+WashPRO must be a genuinely offline application.
+
+The following must work without internet:
+
+- Dashboard.
+- Customer management.
+- Vehicle management.
+- Wash recording.
+- Daily summaries.
+- Service management.
+- Invoice creation.
+- PDF generation.
+- Invoice history.
+- Income.
+- Expenses.
+- Payments.
+- Credit management.
+- Cashbook.
+- Employee management.
+- Attendance.
+- Salary management.
+- Inventory.
+- Reports.
+- Backup and restore.
+- Theme settings.
+
+Do not introduce a cloud backend or remote database.
+
+Do not make ordinary application functionality depend on internet connectivity.
+
+WhatsApp sharing is an optional external action and may require internet and an installed compatible app.
+
+---
+
+# 16. BACKUP AND RESTORE
+
+Implement a reliable local backup system.
+
+## 16.1 Backup
+
+Allow the owner to export a backup containing:
+
+- SQLite database.
+- Business settings.
+- All business records.
+- Financial history.
+- Customer and vehicle records.
+- Invoice metadata.
+- Inventory records.
+- Employee records.
+- Necessary local invoice files where feasible.
+
+Use a versioned backup format.
+
+Include backup creation timestamp and application/database version.
+
+## 16.2 Restore
+
+Allow the owner to select a backup file.
+
+Before restoring:
+
+- Validate file structure.
+- Validate backup version.
+- Validate database integrity.
+- Check required tables.
+- Warn that current data may be replaced.
+- Create a safety backup of existing data where possible.
+
+Restore must be atomic or use a safe staged replacement process.
+
+Do not leave the application with a partially restored database.
+
+Provide clear success and failure messages.
+
+## 16.3 Backup management
+
+Display:
+
+- Backup date.
+- File name.
+- File size where available.
+- Backup status.
+
+Do not claim a backup succeeded until the file has actually been written and validated.
+
+---
+
+# 17. SETTINGS
+
+Create a complete settings module.
+
+## Business settings
+
+- Business name.
+- Business logo.
+- Owner name.
+- Phone number.
+- WhatsApp number.
+- Address.
+- Currency.
+- Invoice prefix.
+- Invoice footer.
+- Default invoice settings.
+
+## Application settings
+
+- Light theme.
+- Dark theme.
+- System theme.
+- Date format.
+- Currency formatting.
+- Local PIN lock.
+- Backup settings.
+
+## Data management
+
+- Export backup.
+- Restore backup.
+- View database information.
+- Clear demo data, if demo mode is implemented.
+
+A local PIN is optional, but if implemented, store only a securely derived PIN verifier, not the plain PIN. Clearly document recovery limitations.
+
+---
+
+# 18. SECURITY AND DATA PROTECTION
+
+Although the application is offline and single-owner, protect business data.
+
+Requirements:
+
+- Validate all user inputs.
+- Use parameterized SQL queries.
+- Never concatenate untrusted values into SQL.
+- Protect local PIN verification.
+- Prevent accidental destructive operations.
+- Use confirmation dialogs.
+- Preserve financial history.
+- Avoid exposing sensitive customer details unnecessarily.
+- Do not log sensitive information.
+- Handle database errors gracefully.
+
+Do not claim encryption at rest unless it has actually been implemented and verified.
+
+Clearly explain that local-only data can be lost if the device is lost or damaged, so backups are important.
+
+---
+
+# 19. ERROR HANDLING
+
+Implement centralized error handling.
+
+Handle:
+
+- Database initialization errors.
+- Database write failures.
+- Invalid form input.
+- Missing customer.
+- Invalid vehicle.
+- Duplicate invoice number.
+- Invalid payment.
+- Insufficient stock.
+- Missing PDF file.
+- PDF generation failure.
+- Sharing failure.
+- Backup failure.
+- Restore failure.
+
+Show useful messages to the owner.
+
+Do not display raw SQL errors or stack traces in the normal user interface.
+
+Log technical errors in development builds.
+
+---
+
+# 20. TESTING REQUIREMENTS
+
+Write automated tests for important business logic.
+
+## 20.1 Wash tests
+
+- Create wash.
+- Add multiple services.
+- Calculate subtotal.
+- Apply discount.
+- Calculate total.
+- Record full payment.
+- Record partial payment.
+- Record unpaid wash.
+- Cancel wash.
+- Verify revenue and outstanding balance.
+
+## 20.2 Customer tests
+
+- Create customer.
+- Add multiple vehicles.
+- Search by name.
+- Search by phone.
+- Search by registration.
+- Verify customer wash history.
+
+## 20.3 Invoice tests
+
+- Generate invoice number.
+- Prevent duplicate invoice number.
+- Generate PDF.
+- Verify invoice totals.
+- Verify invoice snapshot remains unchanged after customer/service edits.
+- Generate additional payment receipt.
+
+## 20.4 Financial tests
+
+- Record income.
+- Record expense.
+- Receive payment.
+- Allocate payment.
+- Calculate outstanding credit.
+- Prevent over-allocation.
+- Verify cashbook balances.
+- Verify revenue and cash received remain separate.
+- Verify customer credit collection does not create duplicate revenue.
+
+## 20.5 Employee tests
+
+- Record attendance.
+- Prevent duplicate employee attendance on the same date.
+- Calculate monthly salary.
+- Record salary advance.
+- Record partial salary payment.
+- Calculate outstanding salary.
+- Prevent double counting of advances.
+
+## 20.6 Inventory tests
+
+- Record purchase.
+- Increase stock.
+- Record consumption.
+- Decrease stock.
+- Prevent negative stock.
+- Calculate weighted-average cost.
+- Verify stock movement history.
+
+## 20.7 Reporting tests
+
+- Daily totals.
+- Weekly totals.
+- Monthly totals.
+- Yearly totals.
+- Expense totals.
+- Revenue totals.
+- Profit calculations.
+- Outstanding credit.
+- Daily summary overlap prevention.
+
+## 20.8 Offline tests
+
+Enable airplane mode.
+
+Verify that all core features still work.
+
+## 20.9 Persistence tests
+
+Close and reopen the application.
+
+Verify that all previously saved data remains available.
+
+---
+
+# 21. DEVELOPMENT PHASES
+
+Implement the application in controlled phases.
+
+Do not attempt to generate the entire application in one uncontrolled code-generation step.
+
+## Phase 1 — Project foundation
+
+- Create Expo TypeScript project.
+- Configure Expo Router.
+- Set up navigation.
+- Implement theme system.
+- Create reusable UI components.
+- Configure SQLite.
+- Implement migrations.
+- Implement repositories.
+- Implement error handling.
+
+Deliverable: Running application foundation with persistent database.
+
+## Phase 2 — Core wash operations
+
+- Service management.
+- Vehicle types.
+- Wash recording.
+- Wash history.
+- Daily summaries.
+- Dashboard basics.
+
+Deliverable: Fully working wash management.
+
+## Phase 3 — Customer management
+
+- Customer profiles.
+- Multiple vehicles.
+- Search.
+- Customer wash history.
+- Customer financial summary.
+
+Deliverable: Fully working customer management.
+
+## Phase 4 — Billing and invoices
+
+- Invoice numbering.
+- Invoice snapshots.
+- Invoice management.
+- PDF generation.
+- PDF storage.
+- Native Android sharing.
+- WhatsApp sharing workflow.
+- Payment receipts.
+
+Deliverable: Fully working invoice and billing module.
+
+## Phase 5 — Financial management
+
+- Income.
+- Expenses.
+- Payments.
+- Payment allocations.
+- Credit management.
+- Cashbook.
+- Profit and loss.
+
+Deliverable: Reliable financial system.
+
+## Phase 6 — Employee management
+
+- Employee profiles.
+- Attendance.
+- Salary records.
+- Advances.
+- Salary payments.
+
+Deliverable: Fully working employee module.
+
+## Phase 7 — Inventory management
+
+- Inventory items.
+- Categories.
+- Suppliers.
+- Purchases.
+- Stock consumption.
+- Stock movement history.
+- Low-stock alerts.
+- Weighted-average costing.
+
+Deliverable: Fully working inventory module.
+
+## Phase 8 — Reporting and analytics
+
+- Dashboard improvements.
+- Daily reports.
+- Weekly reports.
+- Monthly reports.
+- Yearly reports.
+- PDF report export.
+
+Deliverable: Complete reporting module.
+
+## Phase 9 — Backup and production hardening
+
+- Backup.
+- Restore.
+- Database integrity checks.
+- Security review.
+- Performance optimization.
+- Automated testing.
+- Physical-device testing.
+- Production Android build.
+
+Deliverable: Production-ready Android application.
+
+---
+
+# 22. PRODUCTION BUILD
+
+Prepare the project for Android builds using EAS Build.
+
+Configure:
+
+- Development build.
+- Preview APK build.
+- Production Android App Bundle.
+
+Create a suitable eas.json configuration.
+
+Ensure the application has:
+
+- Application name: WashPRO.
+- Appropriate Android package identifier.
+- App icon.
+- Splash screen.
+- Correct Android permissions.
+- Version number.
+- Production configuration.
+
+Test on a real Android device.
+
+Do not consider Expo Go testing sufficient for production readiness.
+
+Provide instructions for generating:
+
+1. Development APK.
+2. Preview APK.
+3. Production AAB.
+
+---
+
+# 23. CODE QUALITY REQUIREMENTS
+
+Follow these rules throughout development:
+
+1. Use strict TypeScript.
+2. Avoid unnecessary use of any.
+3. Use reusable components.
+4. Keep files reasonably organized.
+5. Separate business logic from UI.
+6. Use centralized database access.
+7. Use parameterized SQL.
+8. Use database transactions for related writes.
+9. Implement migrations.
+10. Add appropriate indexes.
+11. Validate forms with Zod.
+12. Handle errors consistently.
+13. Write tests for business-critical logic.
+14. Avoid duplicated code.
+15. Avoid hardcoded financial values.
+16. Avoid placeholder functionality.
+17. Avoid fake dashboard data.
+18. Avoid unfinished screens.
+19. Do not silently swallow errors.
+20. Document important business rules.
+
+Do not mark a feature complete until it is implemented and tested.
+
+---
+
+# 24. IMPORTANT BUSINESS RULES
+
+These rules are mandatory.
+
+### Rule 1: Revenue versus cash
+
+Revenue earned and cash received are separate values.
+
+### Rule 2: Customer credit
+
+Customer credit is an outstanding obligation, not additional revenue when collected.
+
+### Rule 3: Partial payments
+
+Every payment must be recorded once and allocated correctly.
+
+### Rule 4: Invoice integrity
+
+Historical invoices must not change when customer or service details are edited.
+
+### Rule 5: Inventory
+
+Every stock adjustment must have a corresponding stock movement.
+
+### Rule 6: Salary
+
+Salary advances must not be counted twice.
+
+### Rule 7: Expenses
+
+Expense corrections must preserve history.
+
+### Rule 8: Daily summaries
+
+Never double-count aggregate daily summaries and individual washes.
+
+### Rule 9: Database
+
+Every related financial operation must be atomic.
+
+### Rule 10: Offline operation
+
+All core functionality must work without an internet connection.
+
+### Rule 11: Backups
+
+Never report a successful backup or restore without verifying the operation.
+
+### Rule 12: Reporting
+
+All reports must use the same underlying business rules and source-of-truth records as the dashboard.
+
+---
+
+# 25. FINAL ACCEPTANCE CRITERIA
+
+WashPRO is considered complete only when all of the following are satisfied:
+
+- The application launches without critical errors.
+- Navigation works correctly.
+- Dashboard uses actual database data.
+- Customers can be created and managed.
+- Multiple vehicles can be associated with customers.
+- Wash transactions can be recorded.
+- Multiple services can be added to a wash.
+- Daily summaries work without double-counting.
+- Invoices are generated correctly.
+- PDF invoices can be saved and viewed.
+- PDF invoices can be shared through Android's share sheet.
+- WhatsApp can be selected when available.
+- Partial payments work.
+- Customer credit is calculated correctly.
+- Expenses and income are recorded correctly.
+- Cashbook balances are accurate.
+- Profit and loss calculations are accurate.
+- Employees can be managed.
+- Attendance works.
+- Salaries and advances are tracked correctly.
+- Inventory purchases and consumption work.
+- Stock movements are recorded.
+- Low-stock alerts work.
+- Reports show accurate data.
+- Backup works.
+- Restore works.
+- Database migrations work.
+- Data persists after restarting the app.
+- Core features work in airplane mode.
+- The application is tested on a real Android device.
+- No critical or high-severity bugs remain.
+- The codebase is documented.
+
+---
+
+# 26. INSTRUCTIONS TO ANTIGRAVITY
+
+Before implementation:
+
+1. Inspect the existing project directory.
+2. Determine whether an existing project needs to be continued or a new project created.
+3. Inspect existing dependencies and code before replacing anything.
+4. Prepare a detailed implementation plan.
+5. Design the database schema and verify relationships.
+6. Identify financial consistency risks.
+7. Create a phased development checklist.
+
+During implementation:
+
+1. Build the actual application.
+2. Create real functional screens.
+3. Connect every screen to SQLite.
+4. Implement business services.
+5. Implement database repositories.
+6. Implement migrations.
+7. Implement validation.
+8. Implement error handling.
+9. Write and execute tests.
+10. Fix issues before proceeding to the next phase.
+
+After each phase:
+
+- Run TypeScript checks.
+- Run linting.
+- Run relevant automated tests.
+- Fix all discovered errors.
+- Verify the implemented workflows.
+- Update project documentation.
+- Mark completed tasks in the implementation checklist.
+
+Do not simply generate code and assume it works.
+
+Do not stop after generating UI screens.
+
+Do not leave buttons nonfunctional.
+
+Do not use mock data as the permanent data source.
+
+Do not replace SQLite with Firebase, Supabase, or another cloud database.
+
+Do not introduce an online backend.
+
+Do not simplify away important financial or inventory logic.
+
+If an implementation decision is necessary, choose the most reliable solution consistent with this specification and document it.
+
+If a genuinely important ambiguity blocks implementation, ask a focused question rather than inventing a business rule.
+
+---
+
+# 27. REQUIRED FINAL DELIVERABLES
+
+At completion, provide:
+
+1. Complete WashPRO source code.
+2. Working SQLite database schema.
+3. All database migrations.
+4. Complete Android application.
+5. Functional PDF invoice generation.
+6. Functional invoice sharing workflow.
+7. Backup and restore implementation.
+8. Automated tests.
+9. README documentation.
+10. Installation instructions.
+11. Development setup instructions.
+12. Android APK build instructions.
+13. Production AAB build instructions.
+14. Database architecture documentation.
+15. Application architecture documentation.
+16. Known limitations, if any.
+
+The final README must explain how to:
+
+- Install dependencies.
+- Run the development application.
+- Start the Android development build.
+- Run tests.
+- Generate a preview APK.
+- Generate a production AAB.
+- Back up data.
+- Restore data.
+
+## FINAL DIRECTIVE
+
+Build WashPRO as a complete, reliable, professional, offline-first Android business management application.
+
+Prioritize correctness, data integrity, financial accuracy, usability, maintainability, and production stability over unnecessary complexity.
+
+The finished application must be genuinely usable by a real car wash business owner for daily business operations.
