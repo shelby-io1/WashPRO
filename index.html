@@ -346,52 +346,63 @@
       position: relative;
       border-radius: 28px;
       overflow: hidden;
-      background: #F4F6F9;
+      background: #FFFFFF;
       aspect-ratio: 390 / 844;
     }
 
-    .phone-screen img {
+    .phone-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .phone-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .phone-slide img.screen-shot {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top;
-      transition: opacity 0.2s ease;
     }
 
-    .screen-switcher {
+    /* First transition screen: WashPRO logo & name only */
+    .phone-splash {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      gap: 6px;
-      max-width: 480px;
+      gap: 16px;
+      background: #FFFFFF;
+      padding: 24px;
     }
 
-    .screen-pill {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 500;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    .phone-splash-logo {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(20, 36, 58, 0.16);
     }
 
-    .screen-pill:hover {
+    .phone-splash-name {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       color: var(--text);
-      border-color: #CBD5E1;
     }
 
-    .screen-pill.is-active {
-      background: var(--navy);
-      color: #FFFFFF;
-      border-color: var(--navy);
-    }
-
-    .sample-note {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      text-align: center;
+    .phone-splash-name span {
+      color: var(--blue);
     }
 
     /* Sections */
@@ -885,6 +896,12 @@
       }
     }
 
+    @media (max-width: 768px) {
+      #screenshots {
+        display: none;
+      }
+    }
+
     @media (max-width: 640px) {
       .container {
         padding: 0 18px;
@@ -985,27 +1002,32 @@
           </div>
         </div>
 
-        <!-- Interactive Real App Preview -->
+        <!-- Auto-Carousel Real App Preview -->
         <div class="hero-visual">
-          <div class="phone-frame">
+          <div class="phone-frame" id="hero-phone" aria-label="WashPRO app preview carousel">
             <div class="phone-notch" aria-hidden="true"></div>
             <div class="phone-screen">
-              <img
-                id="hero-phone-img"
-                src="./assets/screenshots/dashboard.png"
-                alt="WashPRO Android app Dashboard showing Revenue Earned, Cash Received, Expenses, Estimated Profit, and Recent Washes"
-              />
+              <div class="phone-slide phone-splash is-active" data-duration="2200">
+                <img src="./assets/icon.png" alt="WashPRO logo" class="phone-splash-logo" />
+                <div class="phone-splash-name">Wash<span>PRO</span></div>
+              </div>
+              <div class="phone-slide" data-duration="3200">
+                <img class="screen-shot" src="./assets/screenshots/dashboard.png" alt="WashPRO Dashboard screen" />
+              </div>
+              <div class="phone-slide" data-duration="3200">
+                <img class="screen-shot" src="./assets/screenshots/washes.png" alt="WashPRO Wash Register screen" />
+              </div>
+              <div class="phone-slide" data-duration="3200">
+                <img class="screen-shot" src="./assets/screenshots/finance.png" alt="WashPRO Finance and Profit & Loss screen" />
+              </div>
+              <div class="phone-slide" data-duration="3200">
+                <img class="screen-shot" src="./assets/screenshots/employees.png" alt="WashPRO Employees and Attendance screen" />
+              </div>
+              <div class="phone-slide" data-duration="3200">
+                <img class="screen-shot" src="./assets/screenshots/more.png" alt="WashPRO Workspace menu screen" />
+              </div>
             </div>
           </div>
-
-          <div class="screen-switcher" role="tablist" aria-label="Preview WashPRO screens">
-            <button type="button" class="screen-pill is-active" role="tab" aria-selected="true" data-src="./assets/screenshots/dashboard.png" data-alt="WashPRO Dashboard screen showing today's revenue, cash received, expenses, and recent washes">Dashboard</button>
-            <button type="button" class="screen-pill" role="tab" aria-selected="false" data-src="./assets/screenshots/washes.png" data-alt="WashPRO Wash Register showing vehicle wash records with paid, partial, and unpaid status">Washes</button>
-            <button type="button" class="screen-pill" role="tab" aria-selected="false" data-src="./assets/screenshots/finance.png" data-alt="WashPRO Finance screen showing Cash Drawer, Bank Account, Customer Credit, and Profit and Loss statement">Finance</button>
-            <button type="button" class="screen-pill" role="tab" aria-selected="false" data-src="./assets/screenshots/employees.png" data-alt="WashPRO Employees and Attendance screen showing staff roster and daily attendance controls">Employees</button>
-            <button type="button" class="screen-pill" role="tab" aria-selected="false" data-src="./assets/screenshots/more.png" data-alt="WashPRO Workspace menu listing customers, services, invoices, credit ledger, inventory, and reports">Workspace</button>
-          </div>
-          <p class="sample-note">Real screenshots captured from WashPRO with sample PKR business data.</p>
         </div>
       </div>
     </section>
@@ -1292,7 +1314,7 @@
         <img src="./assets/icon.png" alt="" class="brand-icon" style="width: 26px; height: 26px; border-radius: 7px;" />
         <span class="brand-name" style="font-size: 16px;">Wash<span>PRO</span></span>
       </div>
-      <span>Built by Shahid Zahoor Khan · Offline-First Car Wash Management for Android</span>
+      <span>All rights reserved.</span>
     </div>
   </footer>
 
@@ -1322,7 +1344,7 @@
     // 2. If no GitHub Release APK exists yet, it falls back to LOCAL_APK_PATH
     //    (e.g. "./WashPRO.apk" committed in the repository).
     // =========================================================================
-    const DEFAULT_GITHUB_REPO = "shahikhanio1/WashPRO";
+    const DEFAULT_GITHUB_REPO = "shelby-io1/WashPRO";
     const LOCAL_APK_PATH = "./WashPRO.apk";
 
     function detectGitHubRepo() {
@@ -1377,22 +1399,36 @@
 
     resolveLatestGitHubApk();
 
-    // Hero interactive screen switcher
-    const heroImg = document.getElementById("hero-phone-img");
-    const switcherPills = Array.from(document.querySelectorAll(".screen-pill"));
+    // Hero phone auto-carousel (starts on WashPRO splash screen, then cycles real screenshots)
+    const phoneFrame = document.getElementById("hero-phone");
+    const phoneSlides = Array.from(document.querySelectorAll(".phone-slide"));
+    let slideIndex = 0;
+    let slideTimer = null;
+    let isPaused = false;
 
-    switcherPills.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        switcherPills.forEach((b) => {
-          b.classList.remove("is-active");
-          b.setAttribute("aria-selected", "false");
-        });
-        btn.classList.add("is-active");
-        btn.setAttribute("aria-selected", "true");
-        heroImg.src = btn.dataset.src;
-        heroImg.alt = btn.dataset.alt;
+    function scheduleNextSlide() {
+      if (slideTimer) clearTimeout(slideTimer);
+      if (isPaused || phoneSlides.length < 2) return;
+      const delay = Number(phoneSlides[slideIndex].dataset.duration || 3200);
+      slideTimer = setTimeout(() => {
+        phoneSlides[slideIndex].classList.remove("is-active");
+        slideIndex = (slideIndex + 1) % phoneSlides.length;
+        phoneSlides[slideIndex].classList.add("is-active");
+        scheduleNextSlide();
+      }, delay);
+    }
+
+    if (phoneFrame && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      phoneFrame.addEventListener("mouseenter", () => {
+        isPaused = true;
+        if (slideTimer) clearTimeout(slideTimer);
       });
-    });
+      phoneFrame.addEventListener("mouseleave", () => {
+        isPaused = false;
+        scheduleNextSlide();
+      });
+      scheduleNextSlide();
+    }
 
     // Full-size screenshot lightbox
     const SHOTS = [
